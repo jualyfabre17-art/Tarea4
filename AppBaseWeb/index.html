@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Inventario — App Base QA</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <section id="login-view" class="card">
+    <h1>Iniciar Sesión</h1>
+    <p class="subtitle">Accede al sistema de gestión de equipos</p>
+
+    <form id="login-form" novalidate>
+      <div class="field">
+        <label for="username">Usuario</label>
+        <input type="text" id="username" name="username" placeholder="Ej. admin" maxlength="30" />
+      </div>
+
+      <div class="field">
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" maxlength="30" />
+      </div>
+
+      <p id="login-error" class="msg-error" role="alert"></p>
+      <button type="submit" id="btn-login" class="btn-primary">Entrar</button>
+    </form>
+  </section>
+
+  <section id="dashboard-view" class="card wide" hidden>
+    <header class="topbar">
+      <div>
+        <h1>Inventario de Equipos</h1>
+        <span id="welcome-user" class="badge"></span>
+      </div>
+      <button type="button" id="btn-logout" class="btn-secondary">Cerrar sesión</button>
+    </header>
+
+    <form id="item-form" class="crud-form" novalidate>
+      <input type="hidden" id="item-id" />
+
+      <div class="field">
+        <label for="item-name">Nombre del equipo (3 a 40 caracteres)</label>
+        <input type="text" id="item-name" placeholder="Ej. Monitor Dell 27" />
+      </div>
+
+      <div class="field">
+        <label for="item-category">Categoría</label>
+        <select id="item-category">
+          <option value="">Selecciona una categoría</option>
+          <option value="Computo">Cómputo</option>
+          <option value="Audio">Audio</option>
+          <option value="Perifericos">Periféricos</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="item-qty">Cantidad (1 a 100)</label>
+        <input type="number" id="item-qty" placeholder="Ej. 5" />
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" id="btn-save-item" class="btn-primary">Guardar equipo</button>
+        <button type="button" id="btn-cancel-edit" class="btn-secondary" hidden>Cancelar</button>
+      </div>
+    </form>
+
+    <p id="crud-feedback" class="msg-feedback" role="status"></p>
+
+    <div class="search-bar">
+      <input type="text" id="search-input" placeholder="Buscar equipo por nombre..." />
+    </div>
+
+    <table id="items-table">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Categoría</th>
+          <th>Cantidad</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="items-tbody"></tbody>
+    </table>
+    <p id="empty-table-msg" class="empty-msg" hidden>No hay equipos registrados.</p>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
